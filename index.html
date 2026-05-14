@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nutrition & Dietetics — Complete Revision Mind Map</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #181c27;
+    --surface2: #1e2333;
+    --border: rgba(255,255,255,0.08);
+    --text: #e8eaf0;
+    --muted: #8a90a8;
+    --u1: #2dd4bf; --u1b: #134e4a;
+    --u2: #f87171; --u2b: #7f1d1d;
+    --u3: #818cf8; --u3b: #1e1b4b;
+    --u4: #fbbf24; --u4b: #78350f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  @media print {
+    body { background: white; color: black; }
+    .unit, .topic-card { break-inside: avoid; page-break-inside: avoid; border: 1px solid #ccc !important; margin-bottom: 20px !important; }
+    .unit-header { background: #f0f0f0 !important; color: black !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .topic-card-header { background: #f5f5f5 !important; }
+    .unit-body, .topic-card-body { display: block !important; }
+    .unit-toggle, .chevron, .download-bar, .nav, .expand-all-bar { display: none !important; }
+    .topic-grid { display: block !important; }
+    .definition, .highlight-box, .sub-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; border: 1px solid #ddd; }
+    .unit-number { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .points li { color: black !important; }
+    .tag { border: 1px solid #999 !important; color: #333 !important; background: #eee !important; }
+    .header { background: white !important; border-bottom: 2px solid #333; }
+    .header h1, .header p { color: black !important; }
+  }
+  .header {
+    text-align: center;
+    padding: 40px 24px 30px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #12162000 0%, #12162000 100%);
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 5vw, 38px);
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+  .header .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(129,140,248,0.15); border: 1px solid rgba(129,140,248,0.3);
+    border-radius: 20px; padding: 4px 14px;
+    font-size: 12px; margin-bottom: 16px;
+  }
+  .nav {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    position: sticky; top: 0; z-index: 100;
+  }
+  @media print { .nav { display: none; } }
+  .nav a {
+    text-decoration: none;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px; font-weight: 500;
+    transition: all 0.2s;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 32px 20px 60px; }
+  @media print { .container { max-width: 100%; padding: 20px; } }
+  .unit { margin-bottom: 35px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+  .unit-header {
+    padding: 16px 24px;
+    display: flex; align-items: center; gap: 14px;
+    cursor: pointer;
+  }
+  @media print { .unit-header { cursor: default; } }
+  .unit-number {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .unit-title { font-size: 18px; font-weight: 600; flex: 1; }
+  .unit-subtitle { font-size: 11px; font-weight: 400; opacity: 0.7; margin-top: 2px; }
+  .unit-toggle { font-size: 18px; transition: transform 0.3s; }
+  .unit-body { padding: 0 24px 24px; display: block; }
+  .topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; margin-top: 18px; }
+  @media print { .topic-grid { display: block; } }
+  .topic-card {
+    background: var(--surface2);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  @media print { .topic-card { margin-bottom: 20px; break-inside: avoid; } }
+  .topic-card-header {
+    padding: 12px 16px 10px;
+    display: flex; align-items: center; gap: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border);
+  }
+  @media print { .topic-card-header { cursor: default; } }
+  .topic-card-header .dot {
+    width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  }
+  .topic-card-header h3 { font-size: 14px; font-weight: 600; flex: 1; }
+  .topic-card-header .chevron { font-size: 12px; transition: transform 0.3s; }
+  @media print { .topic-card-header .chevron { display: none; } }
+  .topic-card-body { padding: 14px 16px; display: block; }
+  .definition {
+    background: rgba(255,255,255,0.04);
+    border-left: 3px solid currentColor;
+    border-radius: 0 8px 8px 0;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    font-style: italic;
+  }
+  .section-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.8px;
+    text-transform: uppercase; opacity: 0.7;
+    margin: 12px 0 6px;
+  }
+  .points { list-style: none; padding: 0; }
+  .points li {
+    font-size: 12px; padding: 4px 0 4px 18px;
+    position: relative; line-height: 1.45;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .points li:last-child { border-bottom: none; }
+  .points li::before { content: '•'; position: absolute; left: 4px; opacity: 0.7; }
+  .points li strong { font-weight: 600; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tag {
+    font-size: 10px; font-weight: 500;
+    padding: 3px 10px; border-radius: 12px;
+    background: rgba(255,255,255,0.07);
+  }
+  .sub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .sub-box {
+    background: rgba(255,255,255,0.04);
+    border-radius: 8px; padding: 8px 10px;
+    font-size: 11px;
+  }
+  .sub-box .sub-title { font-weight: 600; margin-bottom: 4px; font-size: 11px; }
+  .sub-box p { opacity: 0.85; font-size: 10px; line-height: 1.4; }
+  .highlight-box {
+    border-radius: 8px; padding: 8px 12px;
+    margin-top: 10px; font-size: 11px; line-height: 1.5;
+  }
+  .step-list { counter-reset: step; list-style: none; padding: 0; margin-top: 8px; }
+  .step-list li {
+    counter-increment: step;
+    padding: 5px 0 5px 28px; position: relative;
+    font-size: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .step-list li::before {
+    content: counter(step);
+    position: absolute; left: 0;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 600;
+    top: 5px;
+  }
+  .flow { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .flow-box {
+    padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 500;
+    background: rgba(255,255,255,0.08);
+  }
+  .download-bar {
+    position: fixed; bottom: 24px; right: 24px; z-index: 200;
+  }
+  @media print { .download-bar { display: none; } }
+  .download-btn {
+    background: linear-gradient(135deg, #818cf8, #6366f1);
+    color: #fff; border: none; cursor: pointer;
+    padding: 10px 20px; border-radius: 30px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 600;
+  }
+  .expand-all-bar { text-align: right; margin-bottom: 16px; }
+  @media print { .expand-all-bar { display: none; } }
+  .expand-btn {
+    background: rgba(255,255,255,0.07); border: 1px solid var(--border);
+    cursor: pointer;
+    padding: 5px 14px; border-radius: 20px; font-size: 11px;
+    margin-left: 8px;
+  }
+  /* Unit Colors */
+  .u1 .unit-header { background: linear-gradient(135deg, #0d2f2d, #134e4a); }
+  .u1 .unit-number { background: var(--u1); color: #0d2f2d; }
+  .u1 .unit-title { color: var(--u1); }
+  .u1 .definition { color: var(--u1); border-color: var(--u1); }
+  .u1 .dot { background: var(--u1); }
+  .u2 .unit-header { background: linear-gradient(135deg, #2d0f0f, #7f1d1d); }
+  .u2 .unit-number { background: var(--u2); color: #2d0f0f; }
+  .u2 .unit-title { color: var(--u2); }
+  .u2 .definition { color: var(--u2); border-color: var(--u2); }
+  .u2 .dot { background: var(--u2); }
+  .u3 .unit-header { background: linear-gradient(135deg, #0f0f2d, #1e1b4b); }
+  .u3 .unit-number { background: var(--u3); color: #0f0f2d; }
+  .u3 .unit-title { color: var(--u3); }
+  .u3 .definition { color: var(--u3); border-color: var(--u3); }
+  .u3 .dot { background: var(--u3); }
+  .u4 .unit-header { background: linear-gradient(135deg, #2d1f05, #78350f); }
+  .u4 .unit-number { background: var(--u4); color: #2d1f05; }
+  .u4 .unit-title { color: var(--u4); }
+  .u4 .definition { color: var(--u4); border-color: var(--u4); }
+  .u4 .dot { background: var(--u4); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="badge">🍎 Post BSc Nursing</div>
+  <h1>Nutrition & Dietetics — Complete Revision Mind Map</h1>
+  <p>All 4 Units · Introduction · Diet Therapy · Infant & Child Nutrition · Community Nutrition</p>
+</div>
+
+<nav class="nav">
+  <a href="#u1" style="background:rgba(45,212,191,0.15);color:#2dd4bf">I · Intro to Nutrition</a>
+  <a href="#u2" style="background:rgba(248,113,113,0.15);color:#f87171">II · Diet Therapy</a>
+  <a href="#u3" style="background:rgba(129,140,248,0.15);color:#818cf8">III · Infant & Child</a>
+  <a href="#u4" style="background:rgba(251,191,36,0.15);color:#fbbf24">IV · Community Nutrition</a>
+</nav>
+
+<div class="container">
+  <div class="expand-all-bar">
+    <button class="expand-btn" onclick="expandAll()">Expand All</button>
+    <button class="expand-btn" onclick="collapseAll()">Collapse All</button>
+  </div>
+
+<!-- ══════════════════════════════════════════ UNIT I ══════════════════════════════════════════ -->
+<div class="unit u1" id="u1">
+  <div class="unit-header" onclick="toggleUnit(this)">
+    <div class="unit-number">I</div>
+    <div>
+      <div class="unit-title">Introduction to Nutrition & Dietetics</div>
+      <div class="unit-subtitle">Balanced diet · Food hygiene · Micro & Macro nutrients</div>
+    </div>
+    <div class="unit-toggle">▼</div>
+  </div>
+  <div class="unit-body">
+    <div class="topic-grid">
+
+      <div class="topic-card u1">
+        <div class="topic-card-header" onclick="toggleCard(this)">
+          <div class="dot"></div>
+          <h3>Introduction & Balanced Diet</h3>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="topic-card-body">
+          <p class="definition">Nutrition is the science of food and its relationship to health. Dietetics is the practical application of nutrition principles to meal planning for healthy and sick individuals.</p>
+          <div class="section-label">Balanced Diet — Definition</div>
+          <ul class="points">
+            <li>A diet that contains all essential nutrients in correct proportions — carbohydrates, proteins, fats, vitamins, minerals, water and fibre.</li>
+            <li>Provides adequate energy for daily activities and maintains optimal health.</li>
+          </ul>
+          <div class="section-label">Factors on which Balanced Diet Depends</div>
+          <ul class="points">
+            <li><strong>Age:</strong> Infants, children, adults, elderly have different needs</li>
+            <li><strong>Gender:</strong> Males generally need more calories than females</li>
+            <li><strong>Occupation/Activity level:</strong> Sedentary vs heavy labour</li>
+            <li><strong>Physiological state:</strong> Pregnancy, lactation, illness</li>
+            <li><strong>Body size:</strong> Larger body requires more nutrients</li>
+            <li><strong>Climate:</strong> Cold climates may need more energy</li>
+            <li><strong>Economic status:</strong> Affects food choices</li>
+            <li><strong>Cultural & religious practices:</strong> Food preferences and restrictions</li>
+          </ul>
+          <div class="highlight-box">📌 ICMR recommends balanced diet based on Recommended Dietary Allowances (RDA) for Indian population.</div>
+        </div>
+      </div>
+
+      <div class="topic-card u1">
+        <div class="topic-card-header" onclick="toggleCard(this)">
+          <div class="dot"></div>
+          <h3>Factors in Planning & Available Guides</h3>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="topic-card-body">
+          <div class="section-label">Factors to Consider in Meal Planning</div>
+          <ul class="points">
+            <li><strong>Nutritional adequacy:</strong> All nutrients in correct amounts</li>
+            <li><strong>Economic considerations:</strong> Cost-effective foods</li>
+            <li><strong>Food availability:</strong> Seasonal and local foods</li>
+            <li><strong>Time & skill:</strong> Preparation time and cooking skills</li>
+            <li><strong>Family size & composition:</strong> Age and gender of members</li>
+            <li><strong>Food preferences:</strong> Likes, dislikes, allergies</li>
+            <li><strong>Religious & cultural norms:</strong> Dietary laws</li>
+            <li><strong>Medical conditions:</strong> Diabetes, hypertension, etc.</li>
+          </ul>
+          <div class="section-label">Guides Available for Planning</div>
+          <ul class="points">
+            <li><strong>Food Guide Pyramid / MyPlate:</strong> Visual guide for proportions</li>
+            <li><strong>ICMR Dietary Guidelines for Indians (2011/2024):</strong> 17 guidelines</li>
+            <li><strong>Food Exchange Lists:</strong> Groups of foods with similar nutrient content</li>
+            <li><strong>RDA charts:</strong> Recommended Dietary Allowances</li>
+            <li><strong>Nutritive Value of Indian Foods (Gopalan et al.):</strong> Standard reference</li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">ICMR 2024</span><span class="tag">RDA</span><span class="tag">Food Pyramid</span><span class="tag">Exchange lists</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-card u1">
+        <div class="topic-card-header" onclick="toggleCard(this)">
+          <div class="dot"></div>
+          <h3>Food Hygiene, Preparation & Preservation</h3>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="topic-card-body">
+          <div class="section-label">Food Hygiene</div>
+          <ul class="points">
+            <li><strong>Personal hygiene:</strong> Hand washing, clean nails, hair covered</li>
+            <li><strong>Kitchen sanitation:</strong> Clean surfaces, separate chopping boards</li>
+            <li><strong>Safe food handling:</strong> Avoid cross-contamination (raw vs cooked)</li>
+            <li><strong>Temperature control:</strong> Keep hot food hot (&gt;60°C), cold food cold (&lt;5°C)</li>
+            <li><strong>Proper storage:</strong> FIFO (First In First Out), covered containers</li>
+          </ul>
+          <div class="section-label">Food Preparation Methods</div>
+          <ul class="points">
+            <li><strong>Boiling:</strong> Loss of water-soluble vitamins (B, C)</li>
+            <li><strong>Steaming:</strong> Preserves maximum nutrients</li>
+            <li><strong>Frying:</strong> Adds fat, can destroy some vitamins</li>
+            <li><strong>Roasting/Baking:</strong> Retains nutrients well</li>
+            <li><strong>Pressure cooking:</strong> Quick, retains nutrients</li>
+            <li><strong>Microwave:</strong> Minimal nutrient loss</li>
+          </ul>
+          <div class="section-label">Food Preservation Methods</div>
+          <div class="sub-grid">
+            <div class="sub-box"><div class="sub-title">Traditional</div><p>Drying, salting, sugaring, pickling, smoking, fermentation</p></div>
+            <div class="sub-box"><div class="sub-title">Modern</div><p>Refrigeration, freezing, canning, pasteurization, vacuum packing, irradiation</p></div>
+          </div>
+          <div class="highlight-box">📌 Preservation prevents spoilage by microorganisms (bacteria, yeast, mold) and enzymatic changes.</div>
+        </div>
+      </div>
+
+      <div class="topic-card u1">
+        <div class="topic-card-header" onclick="toggleCard(this)">
+          <div class="dot"></div>
+          <h3>Review of Nutrients — Macronutrients</h3>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="topic-card-body">
+          <div class="section-label">Carbohydrates (4 kcal/g)</div>
+          <ul class="points">
+            <li><strong>Functions:</strong> Primary energy source, protein sparing, CNS fuel</li>
+            <li><strong>Sources:</strong> Cereals (rice, wheat), millets, pulses, fruits, vegetables, sugar</li>
+            <li><strong>Types:</strong> Simple (glucose, fructose, sucrose) → Complex (starch, fibre)</li>
+            <li><strong>Deficiency:</strong> Ketosis, weakness, fatigue</li>
+            <li><strong>RDA:</strong> 50-60% of total calories</li>
+          </ul>
+          <div class="section-label">Proteins (4 kcal/g)</div>
+          <ul class="points">
+            <li><strong>Functions:</strong> Growth & repair, enzyme/hormone production, immunity, transport</li>
+            <li><strong>Sources:</strong> Animal (egg, meat, fish, milk) → Complete proteins<br>Plant (pulses, legumes, nuts, soy) → Incomplete proteins (complementing needed)</li>
+            <li><strong>Deficiency:</strong> PEM (Marasmus, Kwashiorkor), edema, muscle wasting</li>
+            <li><strong>RDA:</strong> 0.8-1 g/kg body weight (adults); Pregnancy +15g/day</li>
+          </ul>
+          <div class="section-label">Fats (9 kcal/g)</div>
+          <ul class="points">
+            <li><strong>Functions:</strong> Concentrated energy, cushioning organs, insulation, absorption of fat-soluble vitamins (A, D, E, K)</li>
+            <li><strong>Sources:</strong> Visible (oils, ghee, butter) → Invisible (nuts, egg yolk, meat)</li>
+            <li><strong>Types:</strong> Saturated (solid fats) → Unsaturated (MUFA, PUFA) → Trans fats (avoid)</li>
+            <li><strong>RDA:</strong> 20-30% of total calories</li>
+          </ul>
+          <div class="tag-row"><span class="tag">Energy yielding</span><span class="tag">4-9-4 rule</span><span class="tag">Complementary proteins</span></div>
+        </div>
+      </div>
+
+      <div class="topic-card u1">
+        <div class="topic-card-header" onclick="toggleCard(this)">
+          <div class="dot"></div>
+          <h3>Review of Nutrients — Micronutrients (Vitamins)</h3>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="topic-card-body">
+          <div class="section-label">Fat-Soluble Vitamins (A, D, E, K)</div>
+          <ul class="points">
+            <li><strong>Vitamin A:</strong> Vision, immunity, skin. Sources: Carrots, papaya, milk. Deficiency: Night blindness, xerophthalmia.</li>
+            <li><strong>Vitamin D:</strong> Calcium absorption, bone health. Sources: Sunlight, fortified milk. Deficiency: Rickets (children), osteomalacia (adults).</li>
+            <li><strong>Vitamin E:</strong> Antioxidant, protects cell membranes. Sources: Nuts, seeds, vegetable oils. Deficiency: Rare — hemolytic anemia.</li>
+            <li><strong>Vitamin K:</strong> Blood clotting, bone metabolism. Sources: Green leafy vegetables. Deficiency: Bleeding tendencies.</li>
+          </ul>
+          <div class="section-label">Water-Soluble Vitamins (B-complex & C)</div>
+          <ul class="points">
+            <li><strong>B1 (Thiamine):</strong> Energy metabolism. Deficiency: Beriberi.</li>
+            <li><strong>B2 (Riboflavin):</strong> Growth, skin health. Deficiency: Cheilosis, glossitis.</li>
+            <li><strong>B3 (Niacin):</strong> Energy production. Deficiency: Pellagra (3 Ds — Dermatitis, Diarrhea, Dementia).</li>
+            <li><strong>B6 (Pyridoxine):</strong> Protein metabolism, RBC formation. Deficiency: Anemia, neuropathy.</li>
+            <li><strong>B9 (Folate/Folic Acid):</strong> DNA synthesis, neural tube closure. Deficiency: Megaloblastic anemia, NTD in fetus.</li>
+            <li><strong>B12 (Cobalamin):</strong> Nerve function, RBC formation. Deficiency: Pernicious anemia, neuropathy.</li>
+            <li><strong>Vitamin C:</strong> Collagen synthesis, antioxidant, iron absorption. Deficiency: Scurvy (bleeding gums, poor wound healing).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic-card u1">
+        <div class="topic-card-header" onclick="toggleCard(this)">
+          <div class="dot"></div>
+          <h3>Minerals & Water</h3>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="topic-card-body">
+          <div class="section-label">Major Minerals</div>
+          <div class="sub-grid">
+            <div class="sub-box"><div class="sub-title">Calcium (Ca)</div><p>Bones/teeth, muscle contraction, blood clotting. Sources: Milk, ragi, greens. Deficiency: Osteoporosis.</p></div>
+            <div class="sub-box"><div class="sub-title">Phosphorus (P)</div><p>Bone formation, energy (ATP). Sources: Dairy, meat, nuts.</p></div>
+            <div class="sub-box"><div class="sub-title">Magnesium (Mg)</div><p>Enzyme function, nerve transmission. Sources: Nuts, greens, whole grains.</p></div>
+            <div class="sub-box"><div class="sub-title">Sodium (Na)</div><p>Fluid balance, nerve impulses. Excess causes hypertension.</p></div>
+            <div class="sub-box"><div class="sub-title">Potassium (K)</div><p>Blood pressure regulation, muscle function. Sources: Bananas, potatoes.</p></div>
+            <div class="sub-box"><div class="sub-title">Chloride (Cl)</div><p>Fluid balance, stomach acid (HCl).</p></div>
+          </div>
+          <div class="section-label">Trace Minerals</div>
+          <ul class="points">
+            <li><strong>Iron (Fe):</strong> Hemoglobin synthesis. Sources: Green leafy veg, jaggery, meat. Deficiency: Iron deficiency anemia (most common deficiency worldwide).</li>
+            <li><strong>Iodine (I):</strong> Thyroid hormone synthesis. Deficiency: Goiter, cretinism. Prevented by iodized salt.</li>
+            <li><strong>Zinc (Zn):</strong> Immunity, wound healing. Deficiency: Growth retardation.</li>
+            <li><strong>Fluoride (F):</strong> Dental health. Excess: Fluorosis.</li>
+          </ul>
+          <div class="section-label">Water</div>
+          <ul class="points">
+            <li><strong>Functions:</strong> Solvent, transport, temperature regulation, lubrication</li>
+            <li><strong>RDA:</strong> 2.5-3 L/day (8-10 glasses)</li>
+            <li><strong>Deficiency:</strong> Dehydration → hypovolemic shock</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ UNIT II ══════════════════════════════════════════ -->
+<div class="unit u2" id="u2">
+  <div class="unit-header" onclick="toggleUnit(this)">
+    <div class="unit-number">II</div>
+    <div>
+      <div class="unit-title">Diet Therapy</div>
+      <div class="unit-subtitle">Routine hospital diets · Therapeutic diets for various diseases</div>
+    </div>
+    <div class="unit-toggle">▼</div>
+  </div>
+  <div class="unit-body">
+    <div class="topic-grid">
+
+      <div class="topic-card u2">
+        <div class="topic-card-header" onclick="toggleCard(this)">
+          <div class="dot"></div>
+          <h3>Introduction to Diet Therapy & Routine Hospital Diets</h3>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="topic-card-body">
+          <p class="definition">Diet therapy is the branch of dietetics concerned with the use of food for therapeutic purposes — modifying regular diet to meet specific medical needs.</p>
+          <div class="section-label">Routine Hospital Diets (Regular to Full Liquid)</div>
+          <ul class="points">
+            <li><strong>Regular/General diet:</strong> For ambulatory patients with no dietary restrictions — balanced, normal foods.</li>
+            <li><strong>Soft diet:</strong> Low fibre, easy to chew/swallow — for post-op, dental issues. Examples: porridge, khichdi, mashed potatoes, curd.</li>
+            <li><strong>Mechanical soft diet:</strong> Regular food pureed/chopped for difficulty chewing.</li>
+            <li><strong>Liquid diet — Clear liquids:</strong> Transparent liquids (water, clear soup, fruit juice without pulp, tea). Provides fluids/electrolytes.</li>
+            <li><strong>Liquid diet — Full liquids:</strong> All clear liquids + semi-liquid foods (milk, custard, strained soups, thin dal water).</li>
+            <li><strong>Semisolid/Blenderized diet:</strong> Pureed foods for patients unable to chew/swallow.</li>
+            <li><strong>Tube feeding (Enteral nutrition):</strong> For unconscious or unable to swallow — given via NG tube or PEG.</li>
+            <li><strong>Parenteral nutrition (TPN):</strong> IV nutrition for non-functional GI tract.</li>
+          </ul>
+          <div class="flow"><span class="flow-box">Clear liquid</span><span class="flow-arrow">→</span><span class="flow-box">Full liquid</span><span class="flow-arrow">→</span><span class="flow-box">Soft</span><span class="flow-arrow">→</span><span class="flow-box">Regular</span></div>
+        </div>
+      </div>
+
+      <div class="topic-card u2">
+        <div class="topic-card-header" onclick="toggleCard(this)">
+          <div class="dot"></div>
+          <h3>Cardiovascular Diseases — Diet Therapy</h3>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="topic-card-body">
+          <div class="section-label">Hypertension (High BP)</div>
+          <ul class="points">
+            <li><strong>DASH Diet</strong> (Dietary Approaches to Stop Hypertension)</li>
+            <li><strong>Restrict sodium:</strong> &lt; 1500-2000 mg/day. Avoid salt in cooking, pickles, papad, processed foods.</li>
+            <li><strong>Increase potassium:</strong> Bananas, oranges, potatoes, greens</li>
+            <li><strong>Increase calcium & magnesium:</strong> Milk, ragi, nuts</li>
+            <li><strong>Reduce saturated fats & alcohol</strong></li>
+          </ul>
+          <div class="section-label">Heart Failure (CHF)</div>
+          <ul class="points">
+            <li>Sodium restriction (2000 mg/day)</li>
+            <li>Fluid restriction (1.5-2 L/day if severe)</li>
+            <li>Small, frequent meals to reduce cardiac workload</li>
+            <li>Vitamin B1 (thiamine) supplementation if diuretics used</li>
+          </ul>
+          <div class="section-label">Ischemic Heart Disease / Atherosclerosis</div>
+          <ul class="points">
+            <li>Low saturated fat & cholesterol diet</li>
+            <li>Increase PUFA & MUFA: Olive oil, fish (omega-3), nuts</li>
+            <li>High fibre (fruits, vegetables, whole grains) to lower LDL</li>
+            <li>Reduce refined carbs & sugar</li>
+            <li>Antioxidants: Vitamin C, E, beta-carotene</li>
+          </ul>
+          <div class="highlight-box">📌 DASH diet is #1 ranked diet for heart health — rich in fruits, vegetables, whole grains, low-fat dairy, low sodium.</div>
+        </div>
+      </div>
+
+      <div class="topic-card u2">
+        <div class="topic-card-header" onclick="toggleCard(this)">
+          <div class="dot"></div>
+          <h3>Gastrointestinal Diseases — Diet Therapy</h3>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="topic-card-body">
+          <div class="sub-grid">
+            <div class="sub-box"><div class="sub-title">Peptic Ulcer (Gastric/Duodenal)</div><p>Small frequent meals. Avoid spicy, fried, caffeine, alcohol. Include bland foods (khichdi, milk, bananas). Recently H. pylori eradication — no strict bland diet needed.</p></div>
+            <div class="sub-box"><div class="sub-title">GERD (Acid reflux)</div><p>Small meals. Avoid lying down after eating. Avoid fatty foods, chocolate, caffeine, tomatoes, onions. Elevate head of bed.</p></div>
+            <div class="sub-box"><div class="sub-title">Diarrhea (Acute)</div><p>ORS (oral rehydration solution) → prevent dehydration. BRAT diet: Banana, Rice, Apple sauce, Toast. Avoid dairy, fatty foods, fibre.</p></div>
+            <div class="sub-box"><div class="sub-title">Constipation</div><p>High fibre diet (25-35 g/day): Fruits, vegetables, whole grains, bran. Increase fluids (8-10 glasses). Prunes, figs, psyllium husk (Isabgol).</p></div>
+            <div class="sub-box"><div class="sub-title">Irritable Bowel Syndrome (IBS)</div><p>Low FODMAP diet (avoid fermentable carbs). Identify trigger foods (dairy, gluten, beans). Regular meals, stress management.</p></div>
+            <div class="sub-box"><div class="sub-title">Liver Disease (Cirrhosis/Hepatitis)</div><p>High protein (unless encephalopathy), high calories. Low sodium (ascites). Vitamin supplements. Avoid alcohol completely.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-card u2">
+        <div class="topic-card-header" onclick="toggleCard(this)">
+          <div class="dot"></div>
+          <h3>Renal Disorders — Diet Therapy</h3>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="topic-card-body">
+          <div class="section-label">Chronic Kidney Disease (CKD)</div>
+          <ul class="points">
+            <li><strong>Protein restriction:</strong> 0.6-0.8 g/kg (reduce uremic toxins)</li>
+            <li><strong>Sodium restriction:</strong> &lt; 2000 mg/day (to control BP, edema)</li>
+            <li><strong>Potassium restriction:</strong> Avoid bananas, oranges, potatoes, greens (if hyperkalemia)</li>
+            <li><strong>Phosphorus restriction:</strong> Avoid dairy, nuts, colas (prevents bone disease)</li>
+            <li><strong>Fluid restriction:</strong> 500 mL + previous day's urine output (if oliguric)</li>
+          </ul>
+          <div class="section-label">Nephrotic Syndrome</div>
+          <ul class="points">
+            <li>Normal to high protein (compensate for proteinuria)</li>
+            <li>Low sodium, low saturated fat (hyperlipidemia common)</li>
+          </ul>
+          <div class="section-label">Acute Kidney Injury (AKI)</div>
+          <ul class="points">
+            <li>Protein restriction, potassium restriction, fluid restriction based on output</li>
+            <li>High calories (prevent catabolism)</li>
+          </ul>
+          <div class="section-label">Renal Calculi (Kidney Stones)</div>
+          <ul class="points">
+            <li><strong>Calcium oxalate stones:</strong> Low oxalate (avoid spinach, nuts, tea), normal calcium, high fluids (2.5-3 L/day)</li>
+            <li><strong>Uric acid stones:</strong> Low purine (avoid red meat, organ meat, seafood), alkalinize urine (citrate from lemon)</li>
+          </ul>
+          <div class="tag-row"><span class="tag">Protein restriction</span><span class="tag">K+ restriction</span><span class="tag">Fluid restriction</span></div>
+        </div>
+      </div>
+
+      <div class="topic-card u2">
+        <div class="topic-card-header" onclick="toggleCard(this)">
+          <div class="dot"></div>
+          <h3>Endocrine & Metabolic Disorders — Diet Therapy</h3>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="topic-card-body">
+          <div class="section-label">Diabetes Mellitus (Type 1 & 2)</div>
+          <ul class="points">
+            <li><strong>Medical Nutrition Therapy (MNT) goals:</strong> Normal blood glucose, HbA1c &lt;7%, lipid control</li>
+            <li><strong>Carbohydrate counting/consistent carb:</strong> Distribute carbs evenly across meals</li>
+            <li><strong>Choose low GI foods:</strong> Whole grains, millets, pulses, vegetables (avoid sugar, refined flour)</li>
+            <li><strong>High fibre:</strong> 25-30 g/day → slows glucose absorption</li>
+            <li><strong>Limit saturated fats:</strong> Heart disease risk is high</li>
+            <li><strong>Timing of meals:</strong> Regular schedule, never skip meals</li>
+            <li><strong>Hypoglycemia management:</strong> 15 g fast-acting carb (glucose tablets, juice, sugar)</li>
+          </ul>
+          <div class="section-label">Obesity (Overweight)</div>
+          <ul class="points">
+            <li>BMI ≥ 25 (Asian cut-off). Weight loss diet: 500-1000 kcal deficit/day</li>
+            <li>Portion control, low calorie density foods, high protein, high fibre</li>
+            <li>Limit: Sugar, refined carbs, fried foods, sugary beverages</li>
+          </ul>
+          <div class="section-label">Underweight (BMI &lt; 18.5)</div>
+          <ul class="points">
+            <li>High calorie, high protein diet. Frequent meals + healthy fats (nuts, avocado, ghee)</li>
+            <li>Treat underlying cause (malabsorption, hyperthyroidism, eating disorders)</li>
+          </ul>
+          <div class="section-label">Thyroid Disorders</div>
+          <ul class="points">
+            <li><strong>Hypothyroidism:</strong> Normal calorie, ensure iodine (iodized salt), selenium (Brazil nuts)</li>
+            <li><strong>Hyperthyroidism:</strong> High calorie, high protein, calcium/vitamin D for bone health</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic-card u2">
+        <div class="topic-card-header" onclick="toggleCard(this)">
+          <div class="dot"></div>
+          <h3>Allergy, Infections, Fevers & Post-Op Diet</h3>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="topic-card-body">
+          <div class="section-label">Food Allergy</div>
+          <ul class="points">
+            <li><strong>Common allergens:</strong> Milk, egg, peanuts, tree nuts, wheat, soy, fish, shellfish</li>
+            <li><strong>Management:</strong> Strict elimination diet, read labels, emergency epinephrine for anaphylaxis</li>
+          </ul>
+          <div class="section-label">Infections & Fevers</div>
+          <ul class="points">
+            <li>High calorie, high protein (to meet increased metabolic demand)</li>
+            <li>High fluids (prevent dehydration)</li>
+            <li>Soft, easily digestible foods (khichdi, soups, curd, fruit juices)</li>
+            <li>Vitamin C & zinc to support immunity</li>
+          </ul>
+          <div class="section-label">Pre & Post Operative Diet</div>
+          <ul class="points">
+            <li><strong>Pre-op:</strong> High protein, high calorie to build reserves. NPO 6-8 hours before surgery (prevent aspiration).</li>
+            <li><strong>Post-op:</strong> Clear liquids → full liquids → soft → regular. High protein for wound healing. Vitamins A, C, zinc for tissue repair. Prevent constipation (fluids, fibre once allowed).</li>
+          </ul>
+          <div class="section-label">Deficiency Diseases & Malnutrition</div>
+          <ul class="points">
+            <li><strong>Protein Energy Malnutrition (PEM):</strong> Marasmus (chronic deficiency → wasting) vs Kwashiorkor (acute protein deficiency → edema)</li>
+            <li><strong>Vitamin/mineral deficiencies:</strong> Night blindness (A), rickets (D), anemia (iron, B12, folate), beriberi (B1), pellagra (B3), scurvy (C), goiter (iodine)</li>
+          </ul>
+          <div class="highlight-box">📌 Treatment of PEM: WHO F-75 (initial), F-100 (catch-up), RUTF (ready-to-use therapeutic food).</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ UNIT III ══════════════════════════════════════════ -->
+<div class="unit u3" id="u3">
+  <div class="unit-header" onclick="toggleUnit(this)">
+    <div class="unit-number">III</div>
+    <div>
+      <div class="unit-title">Infant & Child Nutrition</div>
+      <div class="unit-subtitle">Feeding normal & premature infants · Weaning · School lunch programme</div>
+    </div>
+    <div class="unit-toggle">▼</div>
+  </div>
+  <div class="unit-body">
+    <div class="topic-grid">
+
+      <div class="topic-card u3">
+        <div class="topic-card-header" onclick="toggleCard(this)">
+          <div class="dot"></div>
+          <h3>Feeding of Normal Infants & Nutritional Requirements</h3>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="topic-card-body">
+          <div class="section-label">Factors in Planning Infant Feeding</div>
+          <ul class="points">
+            <li><strong>Birth weight & gestational age</strong></li>
+            <li><strong>Growth rate:</strong> Rapid growth in first 6 months</li>
+            <li><strong>Digestive capacity:</strong> Immature GI system</li>
+            <li><strong>Immunological factors:</strong> Passive immunity from breastmilk</li>
+            <li><strong>Maternal factors:</strong> Breastfeeding ability, work status</li>
+          </ul>
+          <div class="section-label">Nutritional Requirements (0-6 months)</div>
+          <ul class="points">
+            <li><strong>Energy:</strong> 90-120 kcal/kg/day</li>
+            <li><strong>Protein:</strong> 1.5-2 g/kg/day (high quality)</li>
+            <li><strong>Fat:</strong> 40-55% of calories (essential for brain development, DHA)</li>
+            <li><strong>Fluids:</strong> 150 mL/kg/day (breastmilk provides all)</li>
+            <li><strong>Vitamins:</strong> Vitamin K at birth, Vitamin D supplementation (400 IU/day)</li>
+            <li><strong>Iron:</strong> Stores deplete by 6 months</li>
+          </ul>
+          <div class="section-label">Advantages of Breastfeeding</div>
+          <ul class="points">
+            <li><strong>For infant:</strong> Perfect nutrition, antibodies (IgA), lower infection risk, optimal development, bonding, prevents NEC</li>
+            <li><strong>For mother:</strong> Uterine involution, birth spacing (LAM), lower breast/ovarian cancer risk, bonding, economical</li>
+          </ul>
+          <div class="highlight-box">📌 WHO recommends exclusive breastfeeding for first 6 months, continued up to 2 years with complementary foods.</div>
+        </div>
+      </div>
+
+      <div class="topic-card u3">
+        <div class="topic-card-header" onclick="toggleCard(this)">
+          <div class="dot"></div>
+          <h3>Feeding of Premature Infants</h3>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="topic-card-body">
+          <div class="section-label">Factors in Planning</div>
+          <ul class="points">
+            <li>Immature GI system, poor suck-swallow reflex, higher nutrient needs</li>
+            <li>Risk of necrotizing enterocolitis (NEC)</li>
+            <li>Immature kidney → risk of fluid/electrolyte imbalance</li>
+          </ul>
+          <div class="section-label">Nutritional Requirements</div>
+          <ul class="points">
+            <li><strong>Energy:</strong> 110-130 kcal/kg/day (higher than term)</li>
+            <li><strong>Protein:</strong> 3-4 g/kg/day</li>
+            <li><strong>Fluids:</strong> 120-180 mL/kg/day (careful monitoring)</li>
+            <li><strong>Iron:</strong> Supplementation starting at 2 weeks of age</li>
+            <li><strong>Calcium & Phosphorus:</strong> Higher for bone mineralization</li>
+          </ul>
+          <div class="section-label">Feeding Methods</div>
+          <ul class="points">
+            <li><strong>Breastmilk (fortified) — gold standard:</strong> Human milk fortifier (HMF) adds protein, minerals, vitamins</li>
+            <li><strong>Preterm formula:</strong> Higher calories, nutrients, easier to digest</li>
+            <li><strong>Tube feeding (NG/OG):</strong> For infants with poor suck</li>
+            <li><strong>Kangaroo Mother Care (KMC):</strong> Skin-to-skin + exclusive breastfeeding improves growth</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic-card u3">
+        <div class="topic-card-header" onclick="toggleCard(this)">
+          <div class="dot"></div>
+          <h3>Supplementary Feeding & Weaning</h3>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="topic-card-body">
+          <div class="section-label">Supplementary Feeding (Complementary Feeding)</div>
+          <ul class="points">
+            <li>Started at <strong>6 months</strong> (when breastmilk alone insufficient)</li>
+            <li><strong>Advantages:</strong> Provides additional energy, iron, other nutrients; develops chewing/swallowing skills; introduces variety</li>
+          </ul>
+          <div class="section-label">Method of Introduction</div>
+          <ul class="points">
+            <li>Start with <strong>single ingredient, smooth, semi-solid</strong> foods (mashed banana, rice porridge, khichdi water)</li>
+            <li>Introduce <strong>one new food at a time</strong> (3-5 days between) to check for allergies</li>
+            <li>Gradually increase <strong>thickness, variety, and quantity</strong></li>
+            <li>By 8-9 months: mashed family foods, soft chapati, idli, curd, fruits</li>
+            <li>By 12 months: chopped family foods, self-feeding encouraged</li>
+          </ul>
+          <div class="section-label">Weaning</div>
+          <ul class="points">
+            <li>Gradual process of replacing breastmilk with other foods/cups</li>
+            <li><strong>Start around 6 months</strong> with complementary foods while continuing breastmilk</li>
+            <li>Complete weaning possible by 12-24 months</li>
+            <li><strong>Effects on mother:</strong> Hormonal changes, possible breast engorgement, return of fertility, emotional adjustment</li>
+            <li><strong>Effects on child:</strong> Increased independence, risk of malnutrition if not done properly, emotional adjustment</li>
+          </ul>
+          <div class="section-label">Psychology of Infant & Child Feeding</div>
+          <ul class="points">
+            <li>Feeding is also <strong>emotional bonding</strong> time</li>
+            <li>Force-feeding → negative associations, future feeding problems</li>
+            <li>Allow child's hunger/satiety cues: turn head, spitting out food, closing mouth</li>
+            <li>Involve toddler in self-feeding (finger foods, spoon practice)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic-card u3">
+        <div class="topic-card-header" onclick="toggleCard(this)">
+          <div class="dot"></div>
+          <h3>Feeding the Sick Child & Deficiency States</h3>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="topic-card-body">
+          <div class="section-label">Diet in Diseases of Infancy & Childhood</div>
+          <ul class="points">
+            <li><strong>Diarrhea:</strong> Continue feeding (don't withhold), ORS, avoid high sugar/fat, continued breastfeeding</li>
+            <li><strong>Respiratory infections (pneumonia):</strong> Small frequent feeds, soft foods, high fluids</li>
+            <li><strong>Measles:</strong> High protein, vitamin A supplementation (reduces mortality), soft foods for mouth ulcers</li>
+            <li><strong>Malnutrition (SAM):</strong> WHO 10-step management → F-75, F-100, RUTF, treat complications</li>
+            <li><strong>Feeding difficulty (cleft lip/palate, cerebral palsy):</strong> Special nipples, thickened feeds, positioning, sometimes NG tube</li>
+          </ul>
+          <div class="section-label">Deficiency States in Children</div>
+          <div class="sub-grid">
+            <div class="sub-box"><div class="sub-title">Marasmus</div><p>Chronic energy deficiency → severe wasting (muscle + fat), "old man face", growth failure. Treatment: Gradual refeeding.</p></div>
+            <div class="sub-box"><div class="sub-title">Kwashiorkor</div><p>Acute protein deficiency → edema, fatty liver, skin changes (flaky paint), apathy. Treatment: Protein-rich diet.</p></div>
+            <div class="sub-box"><div class="sub-title">Vitamin A deficiency</div><p>Night blindness, Bitot spots, corneal ulcers (xerophthalmia). Prevention: Vitamin A supplements (1 lakh IU 6-11m, 2 lakh IU 12-59m, 6-monthly).</p></div>
+            <div class="sub-box"><div class="sub-title">Iron deficiency anemia</div><p>Pallor, fatigue, pica, cognitive delay. Prevention: Iron-rich foods (greens, jaggery), iron supplements.</p></div>
+            <div class="sub-box"><div class="sub-title">Rickets</div><p>Vitamin D deficiency → bowed legs, rachitic rosary, delayed walking. Prevention: Sunlight, vitamin D supplements.</p></div>
+            <div class="sub-box"><div class="sub-title">Iodine deficiency</div><p>Goiter, cretinism (irreversible intellectual disability). Prevention: Iodized salt.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-card u3">
+        <div class="topic-card-header" onclick="toggleCard(this)">
+          <div class="dot"></div>
+          <h3>Feeding Pre-School Child & School Lunch Programme</h3>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="topic-card-body">
+          <div class="section-label">Pre-School Child (1-5 years)</div>
+          <ul class="points">
+            <li><strong>Nutritional needs:</strong> 1000-1600 kcal/day, 15-20 g protein, calcium for bone growth, iron for brain development</li>
+            <li><strong>Factors in planning:</strong> Small stomach → small frequent meals, nutrient-dense foods, variety, appealing presentation</li>
+            <li><strong>Problems in feeding:</strong> Picky eating, food jags (want same food repeatedly), neophobia (fear of new foods), grazing, parental battles over food</li>
+            <li><strong>Solutions:</strong> Offer choices, involve child in shopping/preparation, role modelling, avoid force-feeding, limit junk food</li>
+          </ul>
+          <div class="section-label">School Lunch Programme — Mid-Day Meal Scheme (India)</div>
+          <ul class="points">
+            <li><strong>Advantages:</strong> Improves nutrition, increases school enrollment & attendance, reduces classroom hunger, promotes social equality (caste mixing), provides deworming and health checks</li>
+            <li><strong>Need in India:</strong> High prevalence of malnutrition, poverty, low school attendance (especially girls), hunger affecting learning ability</li>
+            <li><strong>Current status:</strong> PM POSHAN (formerly MDM) — provides cooked meal (450 kcal, 12g protein) to children in government schools (Class 1-8)</li>
+          </ul>
+          <div class="highlight-box">📌 India's Mid-Day Meal is the largest school feeding programme in the world, covering over 12 crore children.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ UNIT IV ══════════════════════════════════════════ -->
+<div class="unit u4" id="u4">
+  <div class="unit-header" onclick="toggleUnit(this)">
+    <div class="unit-number">IV</div>
+    <div>
+      <div class="unit-title">Community Nutrition</div>
+      <div class="unit-subtitle">Nutritional needs of special groups · Assessment · National programmes</div>
+    </div>
+    <div class="unit-toggle">▼</div>
+  </div>
+  <div class="unit-body">
+    <div class="topic-grid">
+
+      <div class="topic-card u4">
+        <div class="topic-card-header" onclick="toggleCard(this)">
+          <div class="dot"></div>
+          <h3>Community Nutrition — Need & Special Groups</h3>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="topic-card-body">
+          <p class="definition">Community nutrition focuses on improving the nutritional status of populations through assessment, intervention, and education programmes.</p>
+          <div class="section-label">Need for Community Nutrition Programmes</div>
+          <ul class="points">
+            <li>High prevalence of malnutrition (undernutrition & overnutrition)</li>
+            <li>Micronutrient deficiencies (hidden hunger) — iron, iodine, vitamin A, zinc</li>
+            <li>Poverty and food insecurity</li>
+            <li>Lack of nutrition knowledge</li>
+            <li>Vulnerable groups (pregnant women, children, elderly) need special attention</li>
+            <li>Double burden of malnutrition (underweight + obesity) in same communities</li>
+          </ul>
+          <div class="section-label">Nutritional Needs for Special Groups</div>
+          <div class="sub-grid">
+            <div class="sub-box"><div class="sub-title">Infants (0-1 yr)</div><p>Exclusive breastfeeding 6m, then complementary feeding. High energy/kg, protein, iron, vitamin D.</p></div>
+            <div class="sub-box"><div class="sub-title">Children (1-12 yr)</div><p>Balanced diet for growth, calcium for bones, iron for cognition, limit junk food.</p></div>
+            <div class="sub-box"><div class="sub-title">Adolescents</div><p>Growth spurt → high energy, protein, calcium, iron. Girls: iron for menstruation. Boys: more calories.</p></div>
+            <div class="sub-box"><div class="sub-title">Pregnant Woman</div><p>Extra 350 kcal/day (2nd/3rd trimester), +15g protein, iron + folic acid supplements, calcium, iodine. Avoid alcohol, limit caffeine.</p></div>
+            <div class="sub-box"><div class="sub-title">Lactating Mother</div><p>Extra 550 kcal/day, +25g protein, high fluids (2.5-3 L/day), calcium, iron, vitamins.</p></div>
+            <div class="sub-box"><div class="sub-title">Old People (Elderly)</div><p>Lower calories (reduced activity), high protein (prevent sarcopenia), calcium/vitamin D (bone health), high fibre (constipation), easy-to-chew foods.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-card u4">
+        <div class="topic-card-header" onclick="toggleCard(this)">
+          <div class="dot"></div>
+          <h3>Substitutes for Non-Vegetarian Foods & Cheap Nutritious Foods</h3>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="topic-card-body">
+          <div class="section-label">Substitutes for Non-Vegetarian Foods (Vegetarian Protein Sources)</div>
+          <ul class="points">
+            <li><strong>Milk & milk products:</strong> Paneer, curd, cheese — complete protein (whey + casein)</li>
+            <li><strong>Pulses & legumes:</strong> Dal, chana, rajma, soybeans — incomplete but complement with cereals</li>
+            <li><strong>Soy and soy products:</strong> Tofu, soya chunks, tempeh — high quality plant protein, all essential amino acids</li>
+            <li><strong>Nuts & seeds:</strong> Almonds, walnuts, peanuts, sunflower seeds, chia seeds, flax seeds</li>
+            <li><strong>Whole grains & millets:</strong> Quinoa, amaranth (rajgira), buckwheat (kuttu), ragi (finger millet) — higher protein than rice/wheat</li>
+            <li><strong>Green leafy vegetables:</strong> Spinach (palak), moringa (drumstick leaves) — also provide iron, calcium</li>
+          </ul>
+          <div class="section-label">Selection of Cheap & Nutritious Foods (Low Cost, High Nutrition)</div>
+          <ul class="points">
+            <li><strong>Millets:</strong> Jowar, bajra, ragi — cheaper than rice/wheat, high fibre, iron, calcium</li>
+            <li><strong>Pulses:</strong> Toor dal, moong dal, chana — affordable protein</li>
+            <li><strong>Seasonal vegetables & fruits:</strong> Cheaper, higher nutrient content</li>
+            <li><strong>Root vegetables:</strong> Sweet potato, yam (suran), tapioca — energy + fibre</li>
+            <li><strong>Green leafy vegetables:</strong> Amaranth, spinach, fenugreek (methi) — iron, calcium, vitamins, low cost</li>
+            <li><strong>Eggs (if non-veg allowed):</strong> Complete protein, affordable</li>
+            <li><strong>Jaggery (gur):</strong> Iron-rich alternative to sugar</li>
+            <li><strong>Germinated grains & pulses:</strong> Increased nutrient bioavailability, low cost</li>
+          </ul>
+          <div class="highlight-box">📌 ICMR recommends "Dietary Guidelines for Indians" including affordable, locally available, nutrient-dense foods.</div>
+        </div>
+      </div>
+
+      <div class="topic-card u4">
+        <div class="topic-card-header" onclick="toggleCard(this)">
+          <div class="dot"></div>
+          <h3>Nutrition Education — Needs & Methods</h3>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="topic-card-body">
+          <div class="section-label">Need for Nutrition Education</div>
+          <ul class="points">
+            <li>Lack of awareness about balanced diet</li>
+            <li>Prevent malnutrition (both under and over)</li>
+            <li>Manage lifestyle diseases (diabetes, hypertension, obesity)</li>
+            <li>Promote breastfeeding and complementary feeding practices</li>
+            <li>Improve food safety and hygiene</li>
+            <li>Reduce food wastage</li>
+          </ul>
+          <div class="section-label">Methods of Nutrition Education</div>
+          <div class="sub-grid">
+            <div class="sub-box"><div class="sub-title">Individual methods</div><p>Counselling, home visits, personalized diet plans, one-on-one teaching</p></div>
+            <div class="sub-box"><div class="sub-title">Group methods</div><p>Lectures, demonstrations, workshops, role play, group discussions, cooking demonstrations</p></div>
+            <div class="sub-box"><div class="sub-title">Mass methods</div><p>Posters, pamphlets, radio/TV programs, social media, mobile apps, SMS campaigns, street plays (nukkad natak)</p></div>
+            <div class="sub-box"><div class="sub-title">School-based</div><p>Nutrition curriculum, school gardens, mid-day meal education</p></div>
+          </div>
+          <div class="section-label">Target Audiences</div>
+          <ul class="points">
+            <li>Pregnant & lactating mothers (ICDS platform)</li>
+            <li>Adolescents (schools, colleges)</li>
+            <li>Community health workers (ASHA, ANM, Anganwadi workers) — train the trainer</li>
+            <li>Patients with chronic diseases (hospitals, clinics)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic-card u4">
+        <div class="topic-card-header" onclick="toggleCard(this)">
+          <div class="dot"></div>
+          <h3>Assessment of Nutritional Status (ABCD Method)</h3>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="topic-card-body">
+          <div class="section-label">A — Anthropometric Assessment</div>
+          <ul class="points">
+            <li>Measurements: Height, weight, BMI, mid-upper arm circumference (MUAC), head circumference (children), skinfold thickness</li>
+            <li>Indices: Weight-for-age (underweight), Height-for-age (stunting), Weight-for-height (wasting), BMI-for-age</li>
+            <li>MUAC:  &lt;11.5 cm (SAM), 11.5-12.4 cm (MAM), ≥12.5 cm (normal) in children</li>
+          </ul>
+          <div class="section-label">B — Biochemical Assessment</div>
+          <ul class="points">
+            <li>Laboratory tests on blood, urine, stool</li>
+            <li>Examples: Hemoglobin (anemia), serum ferritin (iron stores), serum retinol (vitamin A), urinary iodine, serum albumin (protein status)</li>
+          </ul>
+          <div class="section-label">C — Clinical Assessment</div>
+          <ul class="points">
+            <li>Physical examination for signs of deficiency</li>
+            <li>Examples: Bitot spots/pallor (iron), goiter (iodine), cheilosis/glossitis (B vitamins), petechiae (vitamin C), edema (protein), flaky paint dermatitis (kwashiorkor)</li>
+          </ul>
+          <div class="section-label">D — Dietary Assessment</div>
+          <ul class="points">
+            <li>24-hour dietary recall, food frequency questionnaire, food diary, diet history</li>
+            <li>Analyze nutrient intake vs RDA</li>
+          </ul>
+          <div class="section-label">Additional Methods —E — Ecological (family situation, food security)</div>
+          <div class="tag-row"><span class="tag">ABCD method</span><span class="tag">MUAC</span><span class="tag">Stunting vs Wasting</span></div>
+        </div>
+      </div>
+
+      <div class="topic-card u4">
+        <div class="topic-card-header" onclick="toggleCard(this)">
+          <div class="dot"></div>
+          <h3>Current Nutritional Problems & National Programmes</h3>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="topic-card-body">
+          <div class="section-label">Current Nutritional Problems in India</div>
+          <ul class="points">
+            <li><strong>Undernutrition:</strong> Stunting (35% under 5), wasting (19%), underweight (32%) — NFHS-5 (2019-21)</li>
+            <li><strong>Anemia:</strong> 57% women (15-49 yrs), 67% children (6-59 months)</li>
+            <li><strong>Vitamin A deficiency:</strong> Night blindness, xerophthalmia</li>
+            <li><strong>Iodine deficiency disorders (IDD):</strong> Goiter, hypothyroidism</li>
+            <li><strong>Double burden:</strong> Undernutrition + rising obesity (24% women overweight/obese)</li>
+            <li><strong>Micronutrient deficiencies:</strong> "Hidden hunger" — iron, iodine, vitamin A, zinc, folate, B12</li>
+          </ul>
+          <div class="section-label">National Nutrition Programmes in India</div>
+          <div class="sub-grid">
+            <div class="sub-box"><div class="sub-title">Integrated Child Development Services (ICDS) — 1975</div><p>Largest community programme. Services: nutrition (take-home ration/hot meal), immunization, health checkups, pre-school education, nutrition education. Beneficiaries: children 0-6yrs, pregnant/lactating women.</p></div>
+            <div class="sub-box"><div class="sub-title">National Nutrition Mission (Poshan Abhiyaan) — 2018</div><p>Goal: reduce stunting, wasting, anemia by 2-3% per year. Technology-driven (real-time monitoring), convergence, social audits.</p></div>
+            <div class="sub-box"><div class="sub-title">Mid-Day Meal Scheme (PM POSHAN)</div><p>Hot cooked meal (450 kcal, 12g protein) in government schools (1-8). Improves nutrition, attendance, enrollment.</p></div>
+            <div class="sub-box"><div class="sub-title">National Iron+ Initiative (Anemia Mukt Bharat) — 2018</div><p>Targets 6x6x6 strategy: 6 beneficiaries, 6 interventions, 6 institutional mechanisms. Weekly iron folic acid supplementation (WIFS).</p></div>
+            <div class="sub-box"><div class="sub-title">Vitamin A Supplementation (VAS) Programme</div><p>1st dose 1 lakh IU (6-11m), 2 lakh IU (12-59m) every 6 months via National Deworming Day and VAS days.</p></div>
+            <div class="sub-box"><div class="sub-title">Iodized Salt Programme (National IDD Control Programme)</div><p>Ban on non-iodized salt for human consumption. Monitoring urinary iodine & salt iodine levels.</p></div>
+          </div>
+          <div class="highlight-box">📌 POSHAN Abhiyaan (National Nutrition Mission) targets to reduce stunting from 35% to 25% by 2025 (National Nutrition Policy).</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;padding:30px 0;color:var(--muted);font-size:12px;border-top:1px solid var(--border);">
+  Nutrition & Dietetics · Complete Revision Guide · Based on INC Syllabus for Post BSc Nursing
+</div>
+</div>
+
+<div class="download-bar">
+  <button class="download-btn" onclick="downloadPage()">📄 Download HTML (Save to Print)</button>
+</div>
+
+<script>
+function toggleUnit(header) {
+  const unit = header.parentElement;
+  unit.classList.toggle('open');
+}
+function toggleCard(header) {
+  const card = header.parentElement;
+  card.classList.toggle('expanded');
+}
+function expandAll() {
+  document.querySelectorAll('.unit').forEach(u => u.classList.add('open'));
+  document.querySelectorAll('.topic-card').forEach(c => c.classList.add('expanded'));
+}
+function collapseAll() {
+  document.querySelectorAll('.unit').forEach(u => u.classList.remove('open'));
+  document.querySelectorAll('.topic-card').forEach(c => c.classList.remove('expanded'));
+}
+function downloadPage() {
+  const blob = new Blob([document.documentElement.outerHTML], {type:'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'nutrition_dietetics_revision.html';
+  a.click();
+}
+// Open all by default
+document.querySelectorAll('.unit').forEach(u => u.classList.add('open'));
+document.querySelectorAll('.topic-card').forEach(c => c.classList.add('expanded'));
+</script>
+</body>
+</html>
